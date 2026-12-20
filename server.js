@@ -26,6 +26,9 @@ const PORT = process.env.PORT || 3000;
 const INVALIDATE_TOKEN = process.env.INVALIDATE_TOKEN;
 
 const app = express();
+// L'en-tete X-Powered-By annonce le moteur du site a tout visiteur, constat 7 de
+// l'audit de securite externe du 2026-11-08.
+app.disable("x-powered-by");
 app.use(express.json());
 
 // -- Cache mémoire : Notion est lu UNIQUEMENT ici (au démarrage + sur synchronisation explicite),
