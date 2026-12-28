@@ -1,7 +1,7 @@
 // notion.js -- Récupération des données depuis Notion
 
 const { Client } = require("@notionhq/client");
-const { slugifier, extraireTexte, echapperHtml } = require("./utils");
+const { slugifier, proprieteNotion, extraireTexte, echapperHtml } = require("./utils");
 
 const NOTION_API_KEY = process.env.NOTION_API_KEY;
 const NOTION_DATABASE_ID = "b6a3c72949e546f89c6dfc990689298e";
@@ -44,7 +44,9 @@ async function recupererItems() {
         description: extraireTexte(p["Description simple"]),
         avantages: extraireTexte(p["Avantages"]),
         limites: extraireTexte(p["Limites"]),
-        casUsage: extraireTexte(p["Cas d'usage"]),
+        casUsage: extraireTexte(proprieteNotion(p, "Cas d'usage")),
+        // Reste vide à dessein : le champ Notion a une apostrophe courbe et contient des notes
+        // personnelles de Robin, à relire par lui avant toute publication.
         casUsagePourMoi: extraireTexte(p["Cas d'usage pour moi"]),
         alternatives: extraireTexte(p["Alternatives"]),
         modeleEconomique: extraireTexte(p["Modèle économique"]),

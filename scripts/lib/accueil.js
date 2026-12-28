@@ -294,7 +294,7 @@ ${META_GOOGLE}
       <button onclick="fermerModalProposition()" style="position:absolute;top:10px;right:14px;background:none;border:none;font-size:22px;cursor:pointer;color:#bbb;line-height:1;">×</button>
       <p style="font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#999;margin-bottom:20px;">Proposer un outil · Base IA</p>
       <div id="prop-step1">
-        <p style="font-size:13px;line-height:1.5;color:#555;margin-bottom:16px;">Base IA référence les outils qui servent à construire, automatiser ou déployer une activité no-code ou IA. Les jeux, les gadgets et les services commerciaux destinés au consommateur final n'y ont pas leur place.</p>
+        <p style="font-size:13px;line-height:1.5;color:#555;margin-bottom:16px;">Vous utilisez un outil qui aide à créer, automatiser ou déployer des projets no-code ou IA ? Proposez-le : chaque suggestion est étudiée. Base IA privilégie les outils à usage professionnel.</p>
         <label style="display:block;font-size:13px;color:#555;margin-bottom:8px;">Quel outil souhaitez-vous ajouter ?</label>
         <input type="text" id="prop-nom" placeholder="ex: Zapier, Notion, Midjourney..." style="width:100%;padding:9px 12px;border:1px solid #d0c9bc;border-radius:3px;font-size:14px;outline:none;margin-bottom:12px;box-sizing:border-box;" onkeydown="if(event.key==='Enter')verifierOutil()"/>
         <div id="prop-erreur1" style="display:none;color:#dc2626;font-size:12px;margin-bottom:8px;"></div>

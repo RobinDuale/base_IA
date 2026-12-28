@@ -17,6 +17,12 @@ function slugifier(texte) {
     .replace(/^-|-$/g, "");
 }
 
+// Notion nomme « Cas d’usage » avec une apostrophe courbe et « Rôle dans l'écosystème » avec une
+// droite : un nom écrit avec l'autre rend un champ vide, sans erreur.
+function proprieteNotion(proprietes, nom) {
+  return proprietes[nom] ?? proprietes[nom.replace(/'/g, "’")];
+}
+
 function extraireTexte(propriete) {
   if (!propriete) return "";
   if (propriete.type === "title") return propriete.title.map((t) => t.plain_text).join("");
@@ -100,6 +106,7 @@ function formatDateParis(source) {
 module.exports = {
   creerDossier,
   slugifier,
+  proprieteNotion,
   extraireTexte,
   nettoyerEspaces,
   tronquerPhrase,
