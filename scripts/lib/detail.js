@@ -146,7 +146,6 @@ function genererPageDetail(item, liste, prefixe) {
   const specRows = [
     ["Categorie", categorieLabel],
     item.niveau ? ["Niveau", item.niveau] : null,
-    item.gratuite ? ["Gratuité", "Freemium"] : null,
     item.lienOfficiel ? ["Site officiel", item.lienOfficiel.replace(/^https?:\/\//, "").replace(/\/$/, "")] : null,
   ].filter(Boolean);
 
@@ -323,7 +322,6 @@ ${META_GOOGLE}
         <div class="badges">
           <span class="badge-cat">${categorieLabel}</span>
           ${item.niveau ? `<span class="badge-neutre">Niveau ${item.niveau}</span>` : ""}
-          ${item.gratuite ? `<span class="badge-gratuit">Freemium</span>` : ""}
           <span class="badge-neutre">${item.type || "Outil"}</span>
         </div>
         ${item.description ? `<p class="fiche-lede">${item.description}</p>` : ""}

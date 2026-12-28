@@ -58,8 +58,8 @@ test("og:description sert de secours quand la description manque", () => {
   assert.equal(extrairePage('<meta property="og:description" content="Secours">').description, "Secours");
 });
 
-test("le texte est coupé à 6000 caractères", () => {
-  assert.equal(extrairePage("<p>" + "a".repeat(20000)).texte.length, 6000);
+test("le texte est coupé à 15000 caractères", () => {
+  assert.equal(extrairePage("<p>" + "a".repeat(20000)).texte.length, 15000);
 });
 
 test("une page piégée d'un méga se traite en moins d'une seconde", () => {

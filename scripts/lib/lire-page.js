@@ -11,7 +11,7 @@ const zlib = require("node:zlib");
 
 const DELAI_MS = 10000;
 const MAX_OCTETS = 1000000;
-const MAX_TEXTE = 6000;
+const MAX_TEXTE = 15000; // une API est souvent citée en bas de page
 const MAX_REDIRECTIONS = 4;
 const MIN_CONTENU = 40; // en dessous, la page ne dit rien d'exploitable
 
