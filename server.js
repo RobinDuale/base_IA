@@ -21,6 +21,7 @@ const {
   genererAdminPropositions,
 } = require("./scripts/lib/statiques");
 const { genererSitemap, genererLLMsTxt } = require("./scripts/lib/sitemap");
+const { lirePage } = require("./scripts/lib/lire-page");
 
 const PORT = process.env.PORT || 3000;
 const INVALIDATE_TOKEN = process.env.INVALIDATE_TOKEN;
@@ -57,8 +58,10 @@ async function getCache() {
 }
 
 // -- Rafraîchissement du site depuis Notion -- appelé par n8n (bouton "Mettre à jour" + après validation d'une proposition) --
+const jetonValide = (req) => Boolean(INVALIDATE_TOKEN) && req.headers["x-invalidate-token"] === INVALIDATE_TOKEN;
+
 async function rafraichir(req, res) {
-  if (!INVALIDATE_TOKEN || req.headers["x-invalidate-token"] !== INVALIDATE_TOKEN) {
+  if (!jetonValide(req)) {
     return res.status(401).json({ status: "error", message: "Non autorisé" });
   }
   try {
@@ -72,6 +75,13 @@ async function rafraichir(req, res) {
 
 app.post("/internal/sync", rafraichir);
 app.post("/internal/invalidate", rafraichir); // alias historique -- même comportement
+
+// Lit le site d'un outil proposé, pour WF5 et WF8 -- ici et non dans n8n, parce que ce conteneur
+// est isolé sur ia_public et ne joint ni Postgres ni n8n.
+app.post("/internal/lire-page", async (req, res) => {
+  if (!jetonValide(req)) return res.status(401).json({ ok: false, raison: "Non autorisé" });
+  return res.json(await lirePage(req.body && req.body.url));
+});
 
 app.get("/version.json", async (req, res) => {
   const c = await getCache();
